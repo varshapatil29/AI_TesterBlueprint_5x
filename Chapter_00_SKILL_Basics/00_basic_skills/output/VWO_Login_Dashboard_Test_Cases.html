@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manual test cases for the VWO Login Dashboard, based on the provided PRD and test plan.">
+  <title>VWO Login Dashboard — Manual Test Cases</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #596579;
+      --brand: #4a2bd6;
+      --brand-soft: #f0edff;
+      --line: #dce2eb;
+      --panel: #f7f8fb;
+      --warning: #fff5dc;
+      --warning-border: #e8bd54;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #eef1f6; color: var(--ink); font: 14px/1.5 "Segoe UI", Arial, sans-serif; }
+    .document { width: min(1120px, calc(100% - 32px)); margin: 32px auto; padding: 46px 54px; background: #fff; box-shadow: 0 8px 32px rgba(24,35,58,.10); }
+    header { padding: 12px 0 24px; border-bottom: 3px solid var(--brand); }
+    .eyebrow { margin: 0 0 8px; color: var(--brand); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(30px, 5vw, 44px); line-height: 1.15; }
+    .subtitle { margin: 10px 0 0; color: var(--muted); font-size: 17px; }
+    .meta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 20px 0 0; }
+    .meta div { padding: 10px 12px; background: var(--panel); border-radius: 6px; }
+    .meta dt { color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .meta dd { margin: 3px 0 0; font-weight: 600; }
+    nav { margin: 24px 0 32px; padding: 18px 22px; background: var(--brand-soft); border-radius: 8px; }
+    nav h2 { margin: 0 0 8px; font-size: 17px; }
+    nav ol { columns: 3; margin: 0; padding-left: 22px; }
+    nav li { margin: 3px 12px 3px 0; break-inside: avoid; }
+    a { color: #3821ad; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h2 { color: #241a65; font-size: 22px; }
+    h3 { margin: 0; font-size: 16px; }
+    p { margin: 8px 0; }
+    .callout { margin: 16px 0; padding: 12px 16px; background: var(--warning); border-left: 4px solid var(--warning-border); border-radius: 4px; }
+    .callout strong { display: block; margin-bottom: 3px; }
+    .overview { margin: 28px 0; }
+    .overview table, .steps, .signoff { width: 100%; border-collapse: collapse; }
+    th, td { padding: 7px 8px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #f1f0fb; color: #241a65; font-weight: 700; }
+    tbody tr:nth-child(even) { background: #fbfcfe; }
+    .overview table { font-size: 12px; }
+    .case {
+      margin: 28px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--brand);
+      border-radius: 6px;
+      break-inside: auto;
+    }
+    .case-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .case-id { flex: 0 0 auto; padding: 3px 9px; border-radius: 999px; background: var(--brand-soft); color: #35229e; font-size: 11px; font-weight: 700; }
+    .case-meta { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px 12px; margin: 12px 0; font-size: 11px; }
+    .case-meta div { padding: 5px 7px; background: var(--panel); }
+    .case-meta b { color: var(--muted); }
+    .case h4 { margin: 12px 0 5px; font-size: 12px; }
+    .preconditions { margin: 4px 0 10px; padding-left: 20px; font-size: 12px; }
+    .steps { table-layout: fixed; font-size: 11px; }
+    .steps th:nth-child(1) { width: 5%; }
+    .steps th:nth-child(2) { width: 32%; }
+    .steps th:nth-child(3) { width: 22%; }
+    .steps th:nth-child(4) { width: 41%; }
+    .steps td:first-child { text-align: center; font-weight: 700; }
+    .steps tr { break-inside: avoid; }
+    .execution { margin: 10px 0 0; padding: 9px; border: 1px dashed #aeb8c8; background: #fff; font-size: 11px; }
+    .execution span { display: inline-block; min-width: 100px; margin: 4px 8px 0 0; color: var(--muted); }
+    .legend { padding-left: 20px; }
+    footer { margin-top: 34px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
+    @media (max-width: 700px) {
+      .document { width: 100%; margin: 0; padding: 24px 15px; }
+      .meta { grid-template-columns: 1fr; }
+      nav ol { columns: 1; }
+      .case { padding: 12px; }
+      .case-meta { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .steps { font-size: 10px; }
+    }
+    @media print {
+      @page { size: A4; margin: 13mm; }
+      body { background: #fff; font-size: 9pt; }
+      .document { width: auto; margin: 0; padding: 0; box-shadow: none; }
+      nav { break-after: page; }
+      .case { margin: 0 0 14px; padding: 11px; }
+      .case-head, h3, h4 { break-after: avoid; }
+      .steps th, .steps td { padding: 5px; }
+      .steps { font-size: 8pt; }
+      .case-meta, .preconditions, .execution { font-size: 8pt; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+<main class="document">
+  <header>
+    <p class="eyebrow">Quality Assurance · Manual Test Cases</p>
+    <h1>VWO Login Dashboard</h1>
+    <p class="subtitle">Step-by-step functional, recovery, accessibility, compatibility, and performance checks</p>
+    <dl class="meta">
+      <div><dt>Product</dt><dd>VWO Login Dashboard</dd></div>
+      <div><dt>System under test</dt><dd>https://app.vwo.com/login</dd></div>
+      <div><dt>Source documents</dt><dd>Provided PRD and VWO Test Plan v1.0</dd></div>
+      <div><dt>Case set</dt><dd>30 manual test cases</dd></div>
+      <div><dt>Execution style</dt><dd>Manual, with recorded evidence</dd></div>
+      <div><dt>Document status</dt><dd>Draft for review · 29 November 2026</dd></div>
+    </dl>
+  </header>
+
+  <nav aria-label="Test case index">
+    <h2>Test Case Index</h2>
+    <ol>
+      <li><a href="#tc-01">Valid login</a></li><li><a href="#tc-02">Incorrect password</a></li><li><a href="#tc-03">Unknown account</a></li>
+      <li><a href="#tc-04">Required fields</a></li><li><a href="#tc-05">Email validation</a></li><li><a href="#tc-06">Password feedback</a></li>
+      <li><a href="#tc-07">Focus and labels</a></li><li><a href="#tc-08">Remember me</a></li><li><a href="#tc-09">Session expiry</a></li>
+      <li><a href="#tc-10">Reset request</a></li><li><a href="#tc-11">Reset token</a></li><li><a href="#tc-12">Change password</a></li>
+      <li><a href="#tc-13">MFA</a></li><li><a href="#tc-14">Enterprise SSO</a></li><li><a href="#tc-15">Social login</a></li>
+      <li><a href="#tc-16">Rate limiting</a></li><li><a href="#tc-17">HTTPS and session settings</a></li><li><a href="#tc-18">Sensitive data exposure</a></li>
+      <li><a href="#tc-19">Loading feedback</a></li><li><a href="#tc-20">Signup/support/announcement links</a></li><li><a href="#tc-21">Theme options</a></li>
+      <li><a href="#tc-22">Responsive layout</a></li><li><a href="#tc-23">Keyboard access</a></li><li><a href="#tc-24">Screen reader</a></li>
+      <li><a href="#tc-25">Contrast</a></li><li><a href="#tc-26">Browser/device matrix</a></li><li><a href="#tc-27">Page load</a></li>
+      <li><a href="#tc-28">Concurrent login load</a></li><li><a href="#tc-29">Dashboard handoff</a></li><li><a href="#tc-30">Login analytics</a></li>
+    </ol>
+  </nav>
+
+  <section class="overview">
+    <h2>Execution Guidance</h2>
+    <div class="callout">
+      <strong>Use only approved test accounts and environments.</strong>
+      Enter credentials from the approved secure credential store. Do not copy real passwords, reset tokens, personal information, or secrets into this document or evidence. Execute rate-limit, security-control, and concurrent-load cases only in an explicitly authorized non-production environment.
+    </div>
+    <p>Unless a case says otherwise, use the QA environment and a dedicated synthetic test account. QA and pre-production URLs, supported browser/OS versions, password rules, session values, SSO providers, exact error messages, performance measurement method, and thresholds not stated in the requirements must be confirmed before execution. Mark dependent cases Blocked until confirmed. Conditional cases run only when the feature is enabled in the approved build.</p>
+    <p>Every case begins with status <strong>Not Run</strong>. Record actual results, defect references, and sanitized evidence during execution. Do not treat expected results as observed results.</p>
+    <table>
+      <thead><tr><th>Priority</th><th>Meaning</th><th>Source trace</th></tr></thead>
+      <tbody>
+        <tr><td>P0</td><td>Release-critical</td><td>Corresponding AUTH scenario in the test plan</td></tr>
+        <tr><td>P1</td><td>High</td><td>Corresponding AUTH scenario in the test plan</td></tr>
+        <tr><td>P2</td><td>Medium</td><td>Corresponding AUTH scenario in the test plan</td></tr>
+        <tr><td>*</td><td>Conditional on feature being enabled and configured</td><td>Confirm availability before executing</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <article class="case" id="tc-01">
+    <div class="case-head"><h3>Verify successful email and password login</h3><span class="case-id">VWO_AUTH_DASH_001</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-01</div><div><b>Module:</b> Authentication &gt; Login</div><div><b>Type:</b> Functional / End-to-End</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm an active test user can authenticate using valid email and password.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Approved QA environment is available and an active synthetic account is provisioned.</li><li>Credentials are accessible through the approved secure store; start in a signed-out test session.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Open a supported browser and navigate to the approved QA login URL.</td><td>QA URL: as provided by project team</td><td>Login page loads and the email and password fields and sign-in control are available.</td></tr>
+      <tr><td>2</td><td>Enter the active synthetic account email and its password; submit the form once.</td><td>Use approved test credential store; do not record values.</td><td>Credentials are submitted securely; a processing state is shown while the request is handled.</td></tr>
+      <tr><td>3</td><td>Wait for the authentication result.</td><td>Active test account</td><td>Authentication succeeds and the user is directed to the authorized VWO dashboard/destination. A clear success transition is visible.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-02">
+    <div class="case-head"><h3>Reject an incorrect password with safe feedback</h3><span class="case-id">VWO_AUTH_DASH_002</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-02</div><div><b>Module:</b> Authentication &gt; Login</div><div><b>Type:</b> Functional / Negative</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Verify incorrect credentials do not grant access and feedback follows approved messaging.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>QA environment and a known synthetic account are available.</li><li>Use an intentionally incorrect test password; do not use repeated attempts beyond the approved test limit.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Open the QA login page and enter the known synthetic email with an incorrect password.</td><td>Known synthetic email; incorrect test password</td><td>Form accepts input for submission without displaying the password value in plain text.</td></tr>
+      <tr><td>2</td><td>Submit the login form once and wait for the response.</td><td>Invalid credential pair</td><td>Authentication is denied; the approved actionable error appears; protected dashboard content is not shown.</td></tr>
+      <tr><td>3</td><td>Review the visible error and page state.</td><td>N/A</td><td>No password or sensitive account detail is exposed. Message follows the approved account/error policy.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-03">
+    <div class="case-head"><h3>Handle login with an unregistered email address</h3><span class="case-id">VWO_AUTH_DASH_003</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-03</div><div><b>Module:</b> Authentication &gt; Login</div><div><b>Type:</b> Functional / Negative</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm an unknown synthetic identity cannot authenticate and the response follows the approved account-enumeration policy.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Use an approved QA environment and a synthetic email confirmed not to exist in the test system.</li><li>Expected message and account-enumeration policy are approved; otherwise mark Blocked.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Enter the synthetic unregistered email and a test password, then submit.</td><td>Nonexistent synthetic email; arbitrary test password</td><td>Authentication is denied and the login page remains available for recovery or another attempt.</td></tr>
+      <tr><td>2</td><td>Compare the response with the approved unknown-account and account-enumeration requirements.</td><td>Approved message specification</td><td>Response matches approved policy and does not reveal sensitive account information. Do not infer the policy if it is undocumented.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-04">
+    <div class="case-head"><h3>Validate required email and password fields</h3><span class="case-id">VWO_AUTH_DASH_004</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-04</div><div><b>Module:</b> Authentication &gt; Form validation</div><div><b>Type:</b> Functional / Negative / Boundary</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Check empty and partially completed login forms.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>QA login page is open and signed out.</li><li>Approved required-field behavior is available for comparison.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Leave both fields empty and submit.</td><td>Email: empty; password: empty</td><td>Authentication is not completed; required-field feedback follows the approved behavior and identifies the relevant field(s).</td></tr>
+      <tr><td>2</td><td>Enter a valid-format synthetic email, leave password empty, and submit.</td><td>Email: synthetic valid-format value; password: empty</td><td>Submission is prevented or rejected as specified; password field receives clear, associated feedback.</td></tr>
+      <tr><td>3</td><td>Clear the email field, enter a test password, and submit.</td><td>Email: empty; password: test value</td><td>Submission is prevented or rejected as specified; email field receives clear, associated feedback.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-05">
+    <div class="case-head"><h3>Check email format, blur validation, and boundary behavior</h3><span class="case-id">VWO_AUTH_DASH_005</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-05</div><div><b>Module:</b> Authentication &gt; Email validation</div><div><b>Type:</b> Functional / Negative / Boundary</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Verify email format feedback on blur and submission without assuming undocumented length or normalization rules.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Approved email validation rules and any length boundaries are available; mark boundary sub-check Blocked if not defined.</li><li>Use synthetic, non-personal test values only.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Enter an approved valid-format synthetic email, then move focus away from the field.</td><td>Valid-format synthetic email</td><td>Blur validation gives no invalid-format error; feedback timing follows the approved design.</td></tr>
+      <tr><td>2</td><td>Repeat with malformed examples (for example, missing local part, missing domain, or missing separator); blur and submit.</td><td>Non-personal malformed email samples</td><td>Invalid values are identified according to the approved format rules; user receives clear feedback.</td></tr>
+      <tr><td>3</td><td>Enter a value with leading/trailing whitespace and a value at each documented length boundary; blur and submit.</td><td>Whitespace-padded synthetic value; documented min/max boundary values</td><td>Whitespace and length handling match approved requirements. If limits or trimming behavior are unspecified, record the case as Blocked for those checks.</td></tr>
+      <tr><td>4</td><td>On a mobile device, focus the email field.</td><td>Supported mobile browser</td><td>Input uses an email-appropriate keyboard where supported by the platform and design.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-06">
+    <div class="case-head"><h3>Verify password requirements and strength feedback</h3><span class="case-id">VWO_AUTH_DASH_006</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-06</div><div><b>Module:</b> Authentication &gt; Password validation</div><div><b>Type:</b> Functional / Boundary / Negative</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm password guidance and acceptance match the documented password policy.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Approved password complexity policy, strength feedback rules, and boundary values are available.</li><li>Use synthetic test values; never include actual passwords in evidence. If policy details are missing, mark the policy checks Blocked.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Enter representative password values that meet and fail each documented requirement; inspect any displayed guidance or strength feedback.</td><td>Approved synthetic values covering each documented class</td><td>Visual feedback accurately reflects the approved requirements and is understandable; no undocumented rule is assumed.</td></tr>
+      <tr><td>2</td><td>Submit each value in the flow where password acceptance is evaluated.</td><td>Documented minimum/maximum and just-outside boundary values</td><td>Acceptance and rejection match the approved policy at and around each boundary.</td></tr>
+      <tr><td>3</td><td>Review the displayed feedback using keyboard and assistive-technology access where available.</td><td>N/A</td><td>Feedback is perceivable and associated with the relevant password control.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-07">
+    <div class="case-head"><h3>Verify initial focus and clickable form labels</h3><span class="case-id">VWO_AUTH_DASH_007</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-07</div><div><b>Module:</b> Login page &gt; Usability</div><div><b>Type:</b> UI / Accessibility</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Check first-field focus, label interaction, and visible keyboard focus.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Login page is open in a supported browser; approved focus behavior/design is available.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Open or refresh the login page and observe the initial focus location.</td><td>Fresh signed-out page</td><td>Focus starts where the approved design specifies (the PRD calls for focus on the first input); no unexpected control is activated.</td></tr>
+      <tr><td>2</td><td>Click or tap each visible email/password label.</td><td>Email and password labels</td><td>Each label activates/focuses its corresponding input.</td></tr>
+      <tr><td>3</td><td>Use Tab and Shift+Tab to move through the form.</td><td>Keyboard</td><td>Focus is visible and follows a logical order through interactive controls.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-08">
+    <div class="case-head"><h3>Verify remember-me session persistence</h3><span class="case-id">VWO_AUTH_DASH_008</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-08</div><div><b>Module:</b> Authentication &gt; Session</div><div><b>Type:</b> Functional / End-to-End</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Compare session behavior with remember-me selected and cleared.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Dedicated synthetic account and approved QA environment are available.</li><li>Remember-me persistence policy and browser restart behavior are documented; otherwise mark persistence expectation Blocked.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Sign in with remember-me unchecked, close the browser session as defined by the approved test procedure, and revisit the QA login URL.</td><td>Remember me: unchecked</td><td>Observed session behavior matches the documented policy; record whether reauthentication is required.</td></tr>
+      <tr><td>2</td><td>Sign in with remember-me checked, close/reopen the browser as defined by the procedure, and revisit the URL.</td><td>Remember me: checked</td><td>Observed persistence matches the documented remember-me policy; protected access remains appropriately controlled.</td></tr>
+      <tr><td>3</td><td>Compare the two outcomes and record the result.</td><td>Approved session requirements</td><td>Checked and unchecked states behave according to specification. If timeout/persistence details are not defined, mark Blocked rather than infer an expected duration.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-09">
+    <div class="case-head"><h3>Verify session expiry and protected-page access</h3><span class="case-id">VWO_AUTH_DASH_009</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-09</div><div><b>Module:</b> Authentication &gt; Session security</div><div><b>Type:</b> Functional / State transition</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm expired or invalidated sessions do not expose protected dashboard content.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>QA test account and a protected destination are available.</li><li>Configured timeout and session invalidation behavior are documented; no timeout value is assumed.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Sign in and navigate to an authorized protected page.</td><td>Active synthetic account</td><td>Authorized content is displayed.</td></tr>
+      <tr><td>2</td><td>Allow the documented session timeout to elapse, then attempt to use the protected page or revisit its URL.</td><td>Documented timeout value</td><td>Expired session is not authorized to view protected content; the user is prompted/re-directed according to the approved behavior.</td></tr>
+      <tr><td>3</td><td>If sign-out/session invalidation is supported, sign out and revisit the same protected destination.</td><td>Signed-out session</td><td>Invalidated session cannot access protected content. If no sign-out route or timeout configuration is available, mark that portion Blocked.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-10">
+    <div class="case-head"><h3>Submit a password-reset request</h3><span class="case-id">VWO_AUTH_DASH_010</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-10</div><div><b>Module:</b> Authentication &gt; Password recovery</div><div><b>Type:</b> Functional / End-to-End</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm an eligible synthetic user can request email-based password recovery without exposing sensitive account details.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>QA environment, eligible synthetic account, and its test mailbox are available.</li><li>Use the approved recovery mailbox only; do not copy reset links/tokens into this case record.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Open the forgot-password flow from the login page.</td><td>N/A</td><td>Password recovery form or approved recovery options are shown.</td></tr>
+      <tr><td>2</td><td>Enter the eligible synthetic account identifier and submit the request.</td><td>Eligible synthetic email</td><td>Request is accepted according to the flow; confirmation is clear and does not reveal sensitive account details beyond approved policy.</td></tr>
+      <tr><td>3</td><td>Check the approved test mailbox for the expected recovery message.</td><td>Test mailbox</td><td>Expected reset communication is received through the configured email recovery path. Record receipt only; do not attach the token/link.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-11">
+    <div class="case-head"><h3>Verify valid, expired, and reused password-reset tokens</h3><span class="case-id">VWO_AUTH_DASH_011</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-11</div><div><b>Module:</b> Authentication &gt; Reset token</div><div><b>Type:</b> Functional / Negative / State transition</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm valid reset tokens permit recovery and invalid, expired, or consumed tokens are rejected safely.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>QA account, test mailbox, and documented token expiry/reuse rules are available.</li><li>Reset tokens are sensitive: use only transiently from the test mailbox and never place them in notes/screenshots/defect records.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Request a new reset message and open its valid reset link from the approved test mailbox.</td><td>Fresh reset request</td><td>Valid link opens the approved password-reset flow.</td></tr>
+      <tr><td>2</td><td>Complete the reset once using a policy-compliant synthetic password.</td><td>Compliant synthetic value</td><td>Password change succeeds according to the approved flow.</td></tr>
+      <tr><td>3</td><td>Attempt to use the same link again; separately test an expired link if expiry behavior is defined.</td><td>Previously used link; expired link created by approved procedure</td><td>Reused/expired token is rejected safely with actionable feedback and no password change. If token lifetime is unspecified, mark expiry sub-check Blocked.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-12">
+    <div class="case-head"><h3>Enforce password policy when resetting a password</h3><span class="case-id">VWO_AUTH_DASH_012</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-12</div><div><b>Module:</b> Authentication &gt; Password recovery</div><div><b>Type:</b> Functional / Boundary / Negative</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Check password policy enforcement and subsequent login behavior after reset.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Approved password policy and boundary values are available.</li><li>Use a dedicated synthetic account and a valid reset flow; record no password values.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Submit a new password below each documented requirement and at documented min/max boundaries.</td><td>Synthetic values from approved boundary set</td><td>Noncompliant values are rejected with clear, relevant guidance; compliant boundary values behave as specified.</td></tr>
+      <tr><td>2</td><td>Set a compliant new password and complete reset.</td><td>Compliant synthetic value</td><td>Password reset succeeds and success is clearly confirmed.</td></tr>
+      <tr><td>3</td><td>Sign in with the new value and then check the prior value according to the approved policy.</td><td>New and prior synthetic credentials</td><td>New credential works; prior credential behavior matches approved requirements. If policy boundaries or old-password behavior are undefined, mark those checks Blocked.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-13">
+    <div class="case-head"><h3>Complete and reject MFA challenges</h3><span class="case-id">VWO_AUTH_DASH_013</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-13</div><div><b>Module:</b> Authentication &gt; MFA</div><div><b>Type:</b> Functional / Negative</div><div><b>Priority:</b> P1*</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Validate successful and unsuccessful second-factor verification when MFA is enabled.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>MFA is enabled in the approved QA build and a dedicated MFA test account/method is provisioned.</li><li>Approved challenge expiry and retry behavior is documented. If the feature is unavailable, mark Not Applicable with reason.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Submit valid primary credentials and complete the second-factor challenge using the approved test method.</td><td>MFA-enabled synthetic account; valid test challenge</td><td>Successful verification completes authentication and opens the authorized destination.</td></tr>
+      <tr><td>2</td><td>Repeat the flow with an invalid challenge value.</td><td>Invalid test challenge</td><td>Authentication is denied; safe, usable feedback is shown; protected content remains unavailable.</td></tr>
+      <tr><td>3</td><td>Where challenge expiry is configured, wait until expiry and submit the expired challenge.</td><td>Expired test challenge per policy</td><td>Expired challenge is rejected according to policy with clear feedback; no unauthorized access occurs.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked / N/A</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-14">
+    <div class="case-head"><h3>Complete and cancel enterprise SSO authentication</h3><span class="case-id">VWO_AUTH_DASH_014</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-14</div><div><b>Module:</b> Authentication &gt; Enterprise SSO</div><div><b>Type:</b> Integration / End-to-End / Negative</div><div><b>Priority:</b> P1*</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Verify configured enterprise SSO success and a declined/cancelled identity-provider response.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>SSO provider and SAML/OAuth configuration are available in QA with an authorized synthetic enterprise account.</li><li>Provider test credentials are managed by the provider/test environment, not included in this document.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Choose the configured enterprise sign-in option and complete authentication at the identity provider.</td><td>Authorized SSO test account</td><td>Successful authentication returns the user to the authorized VWO destination.</td></tr>
+      <tr><td>2</td><td>Repeat and cancel or decline the provider flow.</td><td>Provider cancel/decline action</td><td>Cancellation/failure is handled safely; the login page presents a clear recovery path and does not grant access.</td></tr>
+      <tr><td>3</td><td>Review the resulting page and address bar for unexpected sensitive data.</td><td>N/A</td><td>No authentication secret or sensitive provider data is exposed in the user-facing result. If no provider is configured, mark Not Applicable with reason.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked / N/A</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-15">
+    <div class="case-head"><h3>Verify optional social identity-provider login</h3><span class="case-id">VWO_AUTH_DASH_015</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-15</div><div><b>Module:</b> Authentication &gt; Social login</div><div><b>Type:</b> Integration / End-to-End / Negative</div><div><b>Priority:</b> P2*</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Validate each enabled social login provider's successful and cancelled return paths.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Social login is enabled and each provider is configured in the approved QA environment.</li><li>Use provider-approved synthetic accounts only. If social login is not enabled, mark Not Applicable.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>For each configured provider, select its login option and complete the approved test sign-in.</td><td>Provider test account</td><td>Successful provider response returns to the authorized VWO destination and completes the configured login flow.</td></tr>
+      <tr><td>2</td><td>Repeat and cancel/decline the provider sign-in.</td><td>Provider cancel/decline action</td><td>User returns to a usable login/recovery state; no access is granted and no sensitive token is exposed in the interface.</td></tr>
+      <tr><td>3</td><td>Record which configured providers were tested without recording personal identity details.</td><td>Provider names only</td><td>Results are attributable to each enabled integration and contain no provider secrets or personal data.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked / N/A</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-16">
+    <div class="case-head"><h3>Verify configured failed-login rate limiting</h3><span class="case-id">VWO_AUTH_DASH_016</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-16</div><div><b>Module:</b> Authentication &gt; Rate limiting</div><div><b>Type:</b> Security control / Functional</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm the configured throttling response protects the login service and provides appropriate user guidance.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Written approval, QA URL, test account, maximum attempt count, request cadence, and stop conditions are available.</li><li>Never run this test against production. Stop immediately if service behavior becomes unstable or a shared account is affected.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Perform only the approved number and cadence of failed login attempts in QA.</td><td>Dedicated synthetic account; documented attempt profile</td><td>Responses are observed and recorded without exceeding the authorized test limits.</td></tr>
+      <tr><td>2</td><td>Observe behavior when the documented threshold is reached.</td><td>Approved rate-limit threshold</td><td>Throttling activates according to policy; protected access is denied and user guidance is clear.</td></tr>
+      <tr><td>3</td><td>Observe recovery after the documented cooldown or support action.</td><td>Approved recovery interval/process</td><td>Access recovery follows the documented policy and normal users are not indefinitely blocked. If thresholds/cooldown are unspecified, mark Blocked.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-17">
+    <div class="case-head"><h3>Check HTTPS and approved session security settings</h3><span class="case-id">VWO_AUTH_DASH_017</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-17</div><div><b>Module:</b> Login transport &gt; Session</div><div><b>Type:</b> Security control / UI inspection</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Verify authentication uses HTTPS and session settings match the approved security specification.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Use the authorized test environment and approved security checklist.</li><li>Session-cookie expectations are provided by the security team. Do not capture or share cookie values/tokens.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Navigate to the approved login URL and inspect the browser's connection/security indicator.</td><td>Approved QA URL</td><td>Login page is served over HTTPS with no mixed/insecure authentication content indicated.</td></tr>
+      <tr><td>2</td><td>Submit synthetic test credentials and confirm the authentication flow remains on protected HTTPS endpoints.</td><td>Approved test account</td><td>Authentication communication is protected in transit; no credentials are submitted to an unapproved insecure endpoint.</td></tr>
+      <tr><td>3</td><td>Using the approved inspection method, compare session-cookie attributes/settings with the supplied security checklist; do not copy values.</td><td>Security checklist</td><td>Session settings match the approved specification. If exact attributes are not supplied, record the check Blocked rather than infer requirements.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-18">
+    <div class="case-head"><h3>Check login and recovery responses for sensitive data exposure</h3><span class="case-id">VWO_AUTH_DASH_018</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-18</div><div><b>Module:</b> Authentication &gt; Error handling</div><div><b>Type:</b> Privacy / Security control</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Ensure user-facing validation and failure responses do not disclose passwords, tokens, or sensitive account data.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Approved QA environment and synthetic account scenarios are ready.</li><li>Inspect only user-visible output and approved test evidence; do not perform intrusive security testing.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Exercise one approved invalid-credential case and inspect the displayed error.</td><td>Synthetic account; invalid test password</td><td>Error is actionable and contains no password value or unintended sensitive account detail.</td></tr>
+      <tr><td>2</td><td>Exercise email-format validation and a password-reset request; inspect displayed feedback.</td><td>Synthetic invalid email; eligible synthetic recovery account</td><td>Validation/recovery feedback follows approved privacy policy; reset token/link is not rendered in the page.</td></tr>
+      <tr><td>3</td><td>Review screenshots/evidence before attaching them to a defect or test record.</td><td>Sanitized evidence</td><td>Evidence contains no credentials, tokens, personal data, or production secrets. Redact before storage if any appear.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-19">
+    <div class="case-head"><h3>Verify visible loading feedback and duplicate-submit behavior</h3><span class="case-id">VWO_AUTH_DASH_019</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-19</div><div><b>Module:</b> Authentication &gt; Loading state</div><div><b>Type:</b> Functional / UI</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm the user receives processing feedback while authentication is in progress.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>QA environment and active/invalid synthetic test data are available.</li><li>Use only normal test-network conditions; avoid artificial request flooding.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Submit valid credentials and observe the form while the response is pending.</td><td>Active synthetic account</td><td>A clear loading/progress state is shown and ends with the authentication result.</td></tr>
+      <tr><td>2</td><td>During the normal visible processing interval, attempt a second submit using the UI.</td><td>Single controlled interaction</td><td>Duplicate interaction is prevented or handled as specified; the user is not left with conflicting/stale state.</td></tr>
+      <tr><td>3</td><td>Repeat with an invalid credential pair and observe completion/error state.</td><td>Invalid synthetic credential pair</td><td>Processing feedback ends and the approved error is displayed; controls return to the expected usable state.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-20">
+    <div class="case-head"><h3>Verify registration, support, and announcement navigation</h3><span class="case-id">VWO_AUTH_DASH_020</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-20</div><div><b>Module:</b> Login page &gt; Navigation</div><div><b>Type:</b> UI / Functional</div><div><b>Priority:</b> P2</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Check the free-trial registration path and any implemented support/help and product-announcement links.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>QA login page is available; expected link destinations are confirmed by the product team.</li><li>Do not complete an actual signup or create an account unless the test plan explicitly authorizes it.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Activate the free-trial registration link using mouse/touch and keyboard.</td><td>N/A</td><td>Link opens the confirmed registration destination and can be operated by keyboard.</td></tr>
+      <tr><td>2</td><td>Activate available support/help links and compare their destinations with the approved reference.</td><td>Expected support destination</td><td>Each implemented link opens the intended assistance destination without exposing login data.</td></tr>
+      <tr><td>3</td><td>Open the product-announcement banner/link, if present, and return to the login page.</td><td>Announcement destination</td><td>Announcement is usable and returns without an unexpected loss or disclosure of form state. If links are not present, record as Not Applicable.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked / N/A</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-21">
+    <div class="case-head"><h3>Check light and dark theme legibility</h3><span class="case-id">VWO_AUTH_DASH_021</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-21</div><div><b>Module:</b> Login page &gt; Theme</div><div><b>Type:</b> UI / Accessibility</div><div><b>Priority:</b> P2*</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Verify theme choices, if available, keep all login states legible and distinguishable.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Light/dark theme option is enabled in the QA build; otherwise record Not Applicable.</li><li>Approved visual design or theme specification is available for comparison.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Inspect login form, links, banner, and controls in light theme.</td><td>Light theme</td><td>Content and controls are visible and align with the approved design.</td></tr>
+      <tr><td>2</td><td>Switch to dark theme and inspect the same elements.</td><td>Dark theme</td><td>Text, fields, links, and controls remain legible; status is not communicated by color alone.</td></tr>
+      <tr><td>3</td><td>Trigger a non-sensitive validation message in each theme.</td><td>Approved invalid-format sample</td><td>Error text and focus remain distinguishable and readable in both themes.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked / N/A</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-22">
+    <div class="case-head"><h3>Verify responsive layout and touch usability</h3><span class="case-id">VWO_AUTH_DASH_022</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-22</div><div><b>Module:</b> Login page &gt; Responsive UI</div><div><b>Type:</b> UI / Compatibility</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm login content reflows and controls remain usable across supported form factors.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Approved viewport/device matrix and breakpoints are available.</li><li>Test desktop, tablet, and smartphone sizes, including portrait and landscape where supported.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Open the login page at each approved desktop, tablet, and mobile viewport.</td><td>Approved viewport matrix</td><td>Content reflows without clipping, overlap, or unintended horizontal scrolling.</td></tr>
+      <tr><td>2</td><td>Rotate supported mobile/tablet devices between portrait and landscape.</td><td>Supported devices</td><td>Layout remains readable and all required controls remain visible/available.</td></tr>
+      <tr><td>3</td><td>Tap email, password, remember-me, and submit controls; attempt login with an approved test account.</td><td>Touch input; synthetic account</td><td>Controls are touch-friendly and operable; mobile email entry presents an appropriate keyboard where supported.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-23">
+    <div class="case-head"><h3>Complete login and recovery navigation using keyboard only</h3><span class="case-id">VWO_AUTH_DASH_023</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-23</div><div><b>Module:</b> Login and recovery &gt; Accessibility</div><div><b>Type:</b> Accessibility / Functional</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Verify all interactive controls and recovery path can be reached and operated without a pointer.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Keyboard and supported QA browser are available; recovery mailbox access is provisioned if completing the full recovery path.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Starting at the page, use Tab/Shift+Tab and relevant keyboard activation keys to visit all interactive controls.</td><td>Keyboard only</td><td>Every control is reachable in a logical order, focus is visible, and there is no keyboard trap.</td></tr>
+      <tr><td>2</td><td>Enter synthetic credentials and submit using the keyboard.</td><td>Approved synthetic account</td><td>Form can be submitted without pointer input and gives the expected processing/result feedback.</td></tr>
+      <tr><td>3</td><td>Return to the login page and navigate to forgot-password; use keyboard to submit a test recovery request.</td><td>Eligible synthetic email</td><td>Recovery controls are keyboard-operable and the flow can be completed or exited without a keyboard trap.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-24">
+    <div class="case-head"><h3>Verify screen-reader names and dynamic feedback</h3><span class="case-id">VWO_AUTH_DASH_024</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-24</div><div><b>Module:</b> Login and recovery &gt; Accessibility</div><div><b>Type:</b> Accessibility / Functional</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Check accessible names, instructions, errors, and status announcements with a supported screen reader.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Supported browser/screen-reader combination is agreed and available.</li><li>Use synthetic values and non-sensitive evidence.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Navigate through the login form with the screen reader and inspect each field and control announcement.</td><td>Supported assistive technology</td><td>Controls have meaningful names and roles; email/password purpose is clear.</td></tr>
+      <tr><td>2</td><td>Submit an invalid-format email and inspect how validation feedback is announced.</td><td>Non-personal malformed email</td><td>Error is programmatically associated with the relevant field and announced clearly.</td></tr>
+      <tr><td>3</td><td>Submit a valid test login and listen for processing and result feedback; repeat for password recovery if available.</td><td>Synthetic account</td><td>Loading, success/failure, and recovery status changes are perceivable without relying only on visual changes.</td></tr>
+      <tr><td>4</td><td>Compare observed behavior to the approved WCAG 2.1 AA accessibility criteria.</td><td>Accessibility checklist</td><td>Results and any exceptions are recorded against the agreed criteria; do not claim conformance from this check alone.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-25">
+    <div class="case-head"><h3>Check contrast and non-color status cues</h3><span class="case-id">VWO_AUTH_DASH_025</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-25</div><div><b>Module:</b> Login page &gt; Accessibility</div><div><b>Type:</b> Accessibility / UI</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Assess visual contrast and ensure errors/status are understandable without color alone.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Approved WCAG 2.1 AA evaluation criteria and supported theme(s) are available.</li><li>Use approved accessibility measurement method; record tool/version if used.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Inspect text, controls, links, focus indicator, and validation message in each supported theme.</td><td>Login page and invalid-format state</td><td>Contrast meets the agreed WCAG 2.1 AA criteria.</td></tr>
+      <tr><td>2</td><td>Review the error/status message with color perception unavailable or in a monochrome view.</td><td>Validation/error state</td><td>Meaning is conveyed by text, icon, or another non-color cue, not color alone.</td></tr>
+      <tr><td>3</td><td>Record any failed criteria and affected component without including sensitive data.</td><td>Approved accessibility checklist</td><td>Evidence identifies the criterion and UI area sufficiently for remediation.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-26">
+    <div class="case-head"><h3>Run core login and recovery flows across approved browsers/devices</h3><span class="case-id">VWO_AUTH_DASH_026</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-26</div><div><b>Module:</b> Login &gt; Compatibility</div><div><b>Type:</b> Compatibility / Functional</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm consistent core login and recovery behavior on the approved client matrix.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Use the agreed support matrix. The PRD lists Windows 10 with Chrome/Firefox/Edge, macOS with Safari, Android with Chrome, and iPhone with Safari; exact versions remain to be confirmed.</li><li>QA environment and synthetic account are available.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>On each approved browser/OS combination, open the login page and inspect layout and core controls.</td><td>Approved compatibility matrix</td><td>Page renders without blocking visual or control defects.</td></tr>
+      <tr><td>2</td><td>Complete one valid login and one invalid login per agreed representative matrix coverage.</td><td>Synthetic account and invalid test credential</td><td>Success and failure behavior matches the functional expectations across supported clients.</td></tr>
+      <tr><td>3</td><td>Complete the password-recovery request flow on the approved representative clients.</td><td>Eligible test account/mailbox</td><td>Recovery controls and feedback operate consistently. Record browser/OS versions and any differences.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-27">
+    <div class="case-head"><h3>Measure login page load against the two-second target</h3><span class="case-id">VWO_AUTH_DASH_027</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-27</div><div><b>Module:</b> Login page &gt; Performance</div><div><b>Type:</b> Performance measurement</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Measure page load time under an agreed standard connection and compare to the PRD target of under 2 seconds.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Approved non-production URL, standard-connection profile, measurement definition (start/end event), sample count, and measurement tool are agreed.</li><li>Do not substitute an unspecified metric for the approved definition.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Prepare the agreed browser/device and standard network conditions; record environment and measurement configuration.</td><td>Approved test profile</td><td>Setup is repeatable and matches the agreed measurement definition.</td></tr>
+      <tr><td>2</td><td>Load the login page for the agreed number of runs and record each measured duration.</td><td>Approved sample count</td><td>Measurements are captured consistently; page is usable and core login fields are ready.</td></tr>
+      <tr><td>3</td><td>Compare results to the PRD target and report the agreed summary statistic.</td><td>Target: under 2 seconds</td><td>Results meet the under-2-second target using the agreed metric. If metric/setup is not approved, mark Blocked and report raw observations only.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-28">
+    <div class="case-head"><h3>Verify login behavior under an approved concurrent-user profile</h3><span class="case-id">VWO_AUTH_DASH_028</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-28</div><div><b>Module:</b> Authentication service &gt; Performance</div><div><b>Type:</b> Performance / Concurrency</div><div><b>Priority:</b> P1</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm the login flow remains stable under the agreed concurrent workload.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Explicit authorization, isolated non-production environment, approved concurrency profile, account pool, duration, and response/error thresholds are documented.</li><li>This is a controlled performance test, not a production test. Do not begin if any limits or approval are missing.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Review and record written authorization, environment, load profile, and stop conditions before starting.</td><td>Approved test record</td><td>All conditions are satisfied; otherwise mark Blocked and do not run the workload.</td></tr>
+      <tr><td>2</td><td>Run the agreed concurrent login workload in the isolated QA/performance environment and monitor the approved metrics.</td><td>Approved synthetic account pool/profile</td><td>Observed response time, error rate, and stability meet approved thresholds; no unintended cross-user result is observed.</td></tr>
+      <tr><td>3</td><td>Stop at the approved end condition and record summary metrics and any anomalies.</td><td>Approved stop conditions</td><td>Run ends within authorization limits and results are traceable without including credentials or tokens.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-29">
+    <div class="case-head"><h3>Verify successful login handoff and permitted context preservation</h3><span class="case-id">VWO_AUTH_DASH_029</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-29</div><div><b>Module:</b> Authentication &gt; VWO platform integration</div><div><b>Type:</b> Functional / End-to-End</div><div><b>Priority:</b> P0</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm successful sign-in routes the user to the correct authorized dashboard and preserves permitted context.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Active synthetic user has access to a known authorized destination/workspace in QA.</li><li>Expected default destination and permitted context-preservation behavior are confirmed.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Open the login page directly and sign in with the synthetic user.</td><td>Active test account</td><td>User reaches the correct authorized VWO dashboard/destination.</td></tr>
+      <tr><td>2</td><td>If a permitted pre-login destination/context is part of the approved flow, open that route while signed out and then authenticate.</td><td>Approved internal destination/context</td><td>After authentication, user is routed to the permitted destination and context is preserved as specified.</td></tr>
+      <tr><td>3</td><td>Confirm the destination is within the user's authorized access.</td><td>Account access configuration</td><td>No unauthorized workspace/content is exposed; any unsupported context behavior matches approved requirements.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <article class="case" id="tc-30">
+    <div class="case-head"><h3>Verify login success/failure analytics without sensitive values</h3><span class="case-id">VWO_AUTH_DASH_030</span></div>
+    <div class="case-meta"><div><b>Requirement / Plan:</b> AUTH-30</div><div><b>Module:</b> Authentication &gt; Analytics integration</div><div><b>Type:</b> Integration / Privacy</div><div><b>Priority:</b> P2</div><div><b>Author:</b> TBD</div><div><b>Reviewed by:</b> TBD</div></div>
+    <p><strong>Objective:</strong> Confirm login outcome events are tracked accurately without capturing prohibited sensitive data.</p>
+    <h4>Preconditions</h4><ul class="preconditions"><li>Analytics integration is enabled in QA and the approved event specification/access method is available.</li><li>Use test accounts and approved analytics inspection access. Do not export personal data or secrets.</li></ul>
+    <h4>Manual Execution Steps</h4>
+    <table class="steps"><thead><tr><th>#</th><th>Test step (user action)</th><th>Test data</th><th>Expected result</th></tr></thead><tbody>
+      <tr><td>1</td><td>Sign in successfully with an approved synthetic account and inspect the authorized analytics test view.</td><td>Active synthetic account</td><td>A success event is recorded with the approved event fields and outcome.</td></tr>
+      <tr><td>2</td><td>Submit one controlled invalid login and inspect the same approved analytics view.</td><td>Invalid synthetic credential pair</td><td>A failure event is recorded as specified.</td></tr>
+      <tr><td>3</td><td>Review event fields for passwords, reset tokens, or other prohibited sensitive values.</td><td>Approved analytics specification</td><td>No password, reset token, or prohibited sensitive value is recorded. If event requirements/access are unavailable, mark Blocked.</td></tr>
+    </tbody></table>
+    <div class="execution"><strong>Execution record</strong><br><span>Actual result: __________</span><span>Status: Not Run / Pass / Fail / Blocked</span><span>Defect ID: __________</span><span>Evidence: __________</span></div>
+  </article>
+
+  <section class="overview" id="execution-signoff">
+    <h2>Execution Sign-Off</h2>
+    <table>
+      <tbody>
+        <tr><th>Environment / Build</th><td>____________________________________________</td></tr>
+        <tr><th>Browser / OS / Device</th><td>____________________________________________</td></tr>
+        <tr><th>Executed by</th><td>____________________________________________</td></tr>
+        <tr><th>Execution date</th><td>____________________________________________</td></tr>
+        <tr><th>Reviewed by</th><td>____________________________________________</td></tr>
+        <tr><th>Overall result / open risks</th><td>____________________________________________</td></tr>
+      </tbody>
+    </table>
+    <h3>Status definitions</h3>
+    <ul class="legend">
+      <li><strong>Not Run:</strong> execution has not started.</li>
+      <li><strong>Pass:</strong> observed result matches expected result.</li>
+      <li><strong>Fail:</strong> observed result differs; log a defect with sanitized evidence.</li>
+      <li><strong>Blocked:</strong> required environment, configuration, policy, account, or approval is unavailable.</li>
+      <li><strong>Not Applicable:</strong> conditional feature is not part of this build; provide a reason.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Prepared from the supplied VWO Login Dashboard PRD, Test Plan v1.0, and testcase-creator skill template. These are unexecuted manual test cases; no test outcomes are asserted.</p>
+  </footer>
+</main>
+</body>
+</html>
